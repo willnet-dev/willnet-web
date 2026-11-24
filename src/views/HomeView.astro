@@ -27,6 +27,19 @@ const homeFaq = faqFor(lang, true);
 ---
 
 <Base lang={lang} title={h.title} description={h.description} schema={[faqPage(homeFaq)]}>
+  <!-- Precarga de la foto del hero (la imagen del LCP): el navegador la pide al leer el <head>, antes que el resto,
+       en vez de esperar a encontrarla en el HTML. Mismos archivos, srcset y sizes que el <picture> de abajo (si
+       cambian, cambiarlos aquí también, o se bajaría dos veces). Solo AVIF: los navegadores sin AVIF ignoran el
+       aviso por el type y siguen con el WebP del <picture>. Ronda 32 (2026-11-24) -->
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="/img/hero/willder-recorte-720.avif 720w, /img/hero/willder-recorte-1136.avif 1136w"
+    imagesizes="(min-width: 1100px) 565px, 420px"
+    fetchpriority="high"
+  />
   <!-- HERO: la foto de Willder recortada (sin tarjeta) con el contorno lima de la W detrás (versión A, ronda 21).
        Parallax por capas al bajar (site.ts → data-parallax-layers; referencia: osmo.supply, «Parallax Image Layers»):
        el halo es el fondo y se queda más atrás, luego la W, el texto y por último la foto, que casi sigue al scroll -->

@@ -11,7 +11,10 @@
 // Estilo Resend (2026-11-18): las letras llevan el degradado de los títulos (--rs-title) y arriba cae la misma
 // luz que en el hero (--rs-hero-a/b, --rs-beam), que se apaga al crecer la ventana. Los colores salen de los
 // tokens de skin-resend.css; sin ellos (otra rama), letras del color del texto y sin luz.
-// Miniaturas: public/img/loader/*.webp, creadas con `npm run loader-images`.
+// Miniaturas: public/img/loader/*.webp, creadas con `npm run loader-images`. Van dentro de un <template> y solo se
+// bajan si la pantalla de carga sale: antes se bajaban en todas las visitas (~53 KB) y competían con la foto del hero
+// aunque no saliera (al volver, al recargar, con «reducir movimiento»). Con loading="lazy" llegaban tarde (hasta
+// 4,4 s en 4G lenta) y la ventana se habría abierto sin ellas; por eso el <template> (ronda 32, 2026-11-24).
 const extras = ["acl", "imola", "pavlove"];
 ---
 
@@ -26,7 +29,11 @@ const extras = ["acl", "imola", "pavlove"];
       <span class="sl__box" data-sl-box>
         <span class="sl__img" data-sl-img>
           {/* La primera de la lista va arriba: se ve primero y es la primera que se quita */}
-          {[...extras].reverse().map((slug) => <img class="sl__extra" data-sl-extra src={`/img/loader/${slug}.webp`} width="640" height="480" alt="" decoding="async" />)}
+          {/* Dentro de un <template>: el navegador no baja las miniaturas hasta que el script de abajo las saca de ahí,
+              y eso solo pasa si la pantalla de carga va a salir */}
+          <template data-sl-extras>
+            {[...extras].reverse().map((slug) => <img class="sl__extra" data-sl-extra src={`/img/loader/${slug}.webp`} width="640" height="480" alt="" decoding="async" />)}
+          </template>
         </span>
       </span>
       <span class="sl__half" data-sl-half="end">
@@ -36,6 +43,14 @@ const extras = ["acl", "imola", "pavlove"];
   </div>
   <span class="sl__light" data-sl-light></span>
 </div>
+{/* Corre al empezar <body>, apenas se leen las miniaturas: si <html> tiene .is-loading (lo pone el script del <head> de
+    Base.astro), las saca del <template> y se empiezan a bajar tan pronto como antes de la ronda 32 */}
+<script is:inline>
+  if (document.documentElement.classList.contains("is-loading")) {
+    const extras = document.querySelector("template[data-sl-extras]");
+    if (extras) extras.replaceWith(extras.content);
+  }
+</script>
 
 <style>
   .site-loader {
