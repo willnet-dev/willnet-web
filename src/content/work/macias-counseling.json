@@ -1,5 +1,5 @@
 {
-  "order": 3, "category": "web", "featured": true, "hasCase": true, "year": 2026,
+  "order": 4, "category": "web", "featured": true, "hasCase": true, "year": 2026,
   "url": "https://denismacias.com",
   "image": { "en": "web-macias-en.jpg", "es": "web-macias.jpg", "mobileEn": "web-macias-movil-en.jpg", "mobileEs": "web-macias-movil.jpg" },
   "stack": ["Astro", "Tailwind CSS", "Lenis", "Web3Forms", "Cloudflare"],

@@ -1,0 +1,26 @@
+{
+  "order": 3, "category": "web", "featured": true, "hasCase": true, "year": 2026,
+  "url": "https://agocontractor.com",
+  "image": { "en": "ago.jpg", "es": "ago.jpg", "mobileEn": "ago-movil.jpg", "mobileEs": "ago-movil.jpg" },
+  "stack": ["Astro", "Tailwind CSS", "GSAP", "Lenis", "Cloudflare"],
+  "metrics": [
+    { "id": "performance-desktop", "after": 99, "unit": "/100", "en": "speed on desktop", "es": "de velocidad en computadora" },
+    { "id": "accessibility", "after": 100, "unit": "/100", "en": "accessibility", "es": "de accesibilidad" },
+    { "id": "best-practices", "after": 100, "unit": "/100", "en": "best practices", "es": "de buenas prácticas" },
+    { "id": "seo", "after": 100, "unit": "/100", "en": "SEO", "es": "de SEO" }
+  ],
+  "en": {
+    "title": "AGO Contractor", "type": "Business website",
+    "summary": "10-page website for a licensed plumbing, HVAC and septic contractor in Palm Beach County, Florida: a page for each main trade, real jobs, verifiable licenses and free estimate requests.",
+    "challenge": "AGO Construction Services does plumbing, HVAC and septic work under its own Florida licenses, plus remodels, roofing and repairs. Homeowners had to see at a glance which trades it covers, check that it is licensed and ask for an estimate, all without getting lost in a long list of services.",
+    "solution": "A site built around the idea that every job starts as a plan. On the home page, a cutaway drawing of a house traces the air conditioning, the plumbing and the septic tank over the photo. Each main trade has its own page and its own technical detail, the projects are real AGO jobs shown inside their drawings, and the four licenses can be checked on the state's official search. Visitors can call, text or send a form that reaches the company's inbox, with a separate form for people who want to work with AGO.",
+    "result": "The site has been live at agocontractor.com since December 17, 2026."
+  },
+  "es": {
+    "title": "AGO Contractor", "type": "Sitio web de empresa",
+    "summary": "Sitio de 10 páginas para un contratista con licencia de plomería, aire acondicionado y sistemas sépticos en Palm Beach County, Florida: una página por oficio principal, trabajos reales, licencias comprobables y solicitud de estimado gratis.",
+    "challenge": "AGO Construction Services hace plomería, aire acondicionado y sistemas sépticos con sus propias licencias de Florida, además de remodelaciones, techos y reparaciones. El dueño de una casa tenía que ver de un vistazo qué oficios cubre, comprobar que tiene licencia y pedir un estimado, sin perderse en una lista larga de servicios.",
+    "solution": "Un sitio construido sobre una idea: cada trabajo empieza como un plano. En la portada, el corte de una casa dibuja el aire acondicionado, la plomería y el tanque séptico sobre la foto. Cada oficio principal tiene su página y su detalle técnico, los proyectos son trabajos reales de AGO dentro de sus planos y las cuatro licencias se pueden comprobar en el buscador oficial del estado. El visitante puede llamar, mandar un mensaje de texto o enviar un formulario que llega al correo de la empresa, y hay otro formulario para quien quiera trabajar con AGO.",
+    "result": "El sitio está publicado en agocontractor.com desde el 17 de diciembre de 2026."
+  }
+}
