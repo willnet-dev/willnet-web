@@ -21,6 +21,8 @@ export type Service = {
   price: number;
   monthly?: boolean;
   caseSlug?: string;
+  /** Ejemplo al pasar el mouse en la lista del inicio, si es distinto de `caseSlug` */
+  homeSlug?: string;
   /** Trabajos de la colección «work» que se muestran como galería en la página del servicio */
   gallery?: string[];
   en: Copy;
@@ -69,6 +71,7 @@ export const services: Service[] = [
     key: "websites",
     price: 1200,
     caseSlug: "macias-counseling",
+    homeSlug: "ago",
     en: {
       name: "Business websites",
       short: "Up to five pages that explain what you do and why to choose you.",

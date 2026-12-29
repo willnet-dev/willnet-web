@@ -7,11 +7,11 @@ import { formatPrice, services } from "../data/services";
 import { t } from "../i18n/ui";
 import { workImg } from "./img";
 
-export async function serviceCards(lang: Lang) {
+export async function serviceCards(lang: Lang, { home = false } = {}) {
   const copy = t(lang);
   return Promise.all(
     services.map(async (s) => {
-      const slug = s.caseSlug ?? s.gallery?.[0];
+      const slug = (home && s.homeSlug) || (s.caseSlug ?? s.gallery?.[0]);
       const entry = slug ? await getEntry("work", slug) : undefined;
       return {
         key: s.key,
