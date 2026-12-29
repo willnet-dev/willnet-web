@@ -330,6 +330,8 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
       render(pos.p);
     });
     ro.observe(stage);
+    // El marco puede crecer sin que cambie el escenario: si no se vuelve a medir, asoma la tarjeta siguiente
+    ro.observe(mask);
     // Los títulos cambian de ancho cuando carga la fuente
     document.fonts?.ready.then(() => {
       measure();
