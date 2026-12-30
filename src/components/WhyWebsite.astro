@@ -1,0 +1,79 @@
+---
+// Inicio, entre la franja de servicios y «What I do»: por qué un negocio necesita una web (texto de Willder,
+// 2026-12-29). Responde esa duda antes de hablar de servicios y precios.
+// DATO: 70 % es el total de la encuesta de DreamHost (1.201 personas de 18 a 64 años en EE. UU., noviembre de 2025).
+// El 76 % que circula es solo el grupo de 25 a 44 años. Si se cambia la cifra, cambiar también la fuente (ui.ts).
+// El número cuenta al entrar en pantalla (site.ts → data-count); el HTML ya trae el valor final.
+import type { Lang } from "../i18n/routes";
+import { t } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = t(lang).home.need;
+---
+
+<section id="why-website" class="wrap pt-[clamp(5rem,12vh,9rem)] pb-[clamp(3rem,8vh,6rem)]" aria-labelledby="need-title">
+  <div class="rs-head grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
+    <div>
+      <p class="eyebrow mb-6" data-reveal>{w.eyebrow}</p>
+      <h2 id="need-title" data-reveal>
+        <span class="display need__num"><span data-count={w.value}>{w.value}</span>%</span>{" "}
+        <span class="need__claim">{w.claim}</span>
+      </h2>
+    </div>
+    <div class="need__text">
+      <p data-reveal><strong>{w.yes}</strong> {w.trust}</p>
+      <p data-reveal style="--delay:80ms"><strong>{w.here}</strong> {w.help}</p>
+      <p class="need__src" data-reveal style="--delay:160ms">
+        {w.source} <a href={w.sourceUrl} target="_blank" rel="noopener" class="text-link underline underline-offset-4">{w.sourceName} ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Ancho del propio número, para que el degradado de los títulos (skin-resend.css) lo cruce entero */
+  .need__num {
+    display: block;
+    width: fit-content;
+    /* El espaciado negativo deja el % 2 px fuera de la caja y el degradado lo cortaba */
+    padding-right: 0.05em;
+    font-size: clamp(5.5rem, 3.5rem + 9vw, 12rem);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .need__claim {
+    display: block;
+    max-width: 24ch;
+    margin-top: 1.25rem;
+    font-size: var(--text-step-2);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .need__text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 46ch;
+    font-size: var(--text-step-1);
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .need__text strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .need__src {
+    margin-top: 0.5rem;
+    font-size: var(--text-step--1);
+  }
+  @media (max-width: 767px) {
+    .need__num,
+    .need__claim {
+      margin-inline: auto;
+    }
+  }
+</style>

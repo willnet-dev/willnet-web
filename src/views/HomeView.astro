@@ -6,6 +6,7 @@ import ProcessTimeline from "../components/services/ProcessTimeline.astro";
 import PriceList from "../components/PriceList.astro";
 import FaqList from "../components/FaqList.astro";
 import WorkCarousel from "../components/WorkCarousel.astro";
+import WhyWebsite from "../components/WhyWebsite.astro";
 import ResultsStrip from "../components/ResultsStrip.astro";
 import RsTile from "../components/RsTile.astro";
 import { r, type Lang } from "../i18n/routes";
@@ -79,7 +80,7 @@ const homeFaq = faqFor(lang, true);
            cae dentro como flecha que rebota y todo se recoge. Ciclo de 5 s en CSS (global.css).
            Va dentro del texto (capa 3 del parallax) para bajar junto con el botón: fuera de la capa, al hacer
            scroll en el celular el botón se le venía encima (Willder, 2026-11-18) -->
-      <a href="#services" class="scroll-cue" aria-label={copy.common.scroll}>
+      <a href="#why-website" class="scroll-cue" aria-label={copy.common.scroll}>
         <svg class="mouse" viewBox="0 0 40 64" width="30" height="48" aria-hidden="true">
           <!-- Degradado arcoíris del contorno del mouse (estilo Resend, skin-resend.css) -->
           <defs>
@@ -119,6 +120,9 @@ const homeFaq = faqFor(lang, true);
       }
     </div>
   </div>
+
+  <!-- POR QUÉ UNA WEB: dato con fuente y presentación (Willder, 2026-12-29) -->
+  <WhyWebsite lang={lang} />
 
   <!-- SERVICIOS Y PRECIOS -->
   <section id="services" class="wrap py-[clamp(5rem,12vh,9rem)]" aria-labelledby="services-title">

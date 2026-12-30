@@ -128,6 +128,19 @@ const en = {
     typePrefix: "I build",
     typeWords: ["landing pages", "online stores", "business websites", "website fixes"],
     support: "In English or Spanish. Free consultation.",
+    // «Por qué una web» (texto de Willder, 2026-12-29). La cifra y su alcance: ver WhyWebsite.astro
+    need: {
+      eyebrow: "// Why a website",
+      value: 70,
+      claim: "of consumers say they're more likely to do business with a company that has a website.",
+      yes: "That's right.",
+      trust: "Having a website is critical to getting people to trust you.",
+      here: "That's why I'm here.",
+      help: "Since 2024, I've helped entrepreneurs get a professional website for their business.",
+      source: "Source:",
+      sourceName: "DreamHost, survey of 1,201 U.S. consumers, 2025",
+      sourceUrl: "https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/",
+    },
     servicesEyebrow: "// What I do",
     servicesTitle: "One developer. Your whole website.",
     servicesText:
@@ -415,6 +428,18 @@ const es: typeof en = {
     typePrefix: "Hago",
     typeWords: ["landing pages", "tiendas en línea", "sitios web", "arreglos web"],
     support: "En inglés o en español. Consulta gratis.",
+    need: {
+      eyebrow: "// Por qué una web",
+      value: 70,
+      claim: "de los consumidores dice que es más probable que haga negocios con una empresa que tiene web.",
+      yes: "Así es.",
+      trust: "Tener una web es clave para que la gente confíe en ti.",
+      here: "Por eso estoy aquí.",
+      help: "Desde 2024 ayudo a emprendedores a tener una web profesional para su negocio.",
+      source: "Fuente:",
+      sourceName: "DreamHost, encuesta a 1.201 consumidores de EE. UU., 2025",
+      sourceUrl: "https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/",
+    },
     servicesEyebrow: "// Lo que hago",
     servicesTitle: "Un desarrollador. Toda tu web.",
     servicesText:

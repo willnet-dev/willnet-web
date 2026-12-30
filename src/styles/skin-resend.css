@@ -106,6 +106,7 @@ html[data-skin="resend"][data-theme="light"] {
 }
 /* Colores de sección para fondo claro: los mismos tonos, más oscuros (paso 11 de Radix Colors), así las
    luces se ven y el texto blanco sobre los rellenos cumple el contraste */
+html[data-skin^="resend"][data-theme="light"] section[aria-labelledby="need-title"] { --rs-c: #107d98; }
 html[data-skin^="resend"][data-theme="light"] section[aria-labelledby="services-title"],
 html[data-skin^="resend"][data-theme="light"] :is(.bento, .stack) { --rs-c: #cc4e00; }
 html[data-skin^="resend"][data-theme="light"] section:is([aria-labelledby="work-title"], [aria-labelledby="more-title"], [aria-labelledby="related-title"], [aria-labelledby="gallery-title"]) { --rs-c: #8145b5; }
@@ -274,6 +275,7 @@ html[data-skin^="resend"][data-theme="light"] .social-icon:is([data-brand="githu
 
 /* ---------- Un color de luz por sección (paleta de resend.com / Radix Colors) ----------
    El ícono y la línea de luz de cada sección leen --rs-c. Para cambiar un color, solo aquí. */
+html[data-skin^="resend"] section[aria-labelledby="need-title"] { --rs-c: #02fcef; }
 html[data-skin^="resend"] section[aria-labelledby="services-title"] { --rs-c: #ff7e29; }
 html[data-skin^="resend"] section[aria-labelledby="work-title"] { --rs-c: #9b56fb; }
 html[data-skin^="resend"] section[aria-labelledby="results-title"] { --rs-c: #46fea5; }
@@ -362,7 +364,8 @@ html[data-skin^="resend"][data-theme="dark"] .stage::before {
 
 /* ---------- Títulos con degradado blanco (Resend: blanco al 100 % → 50 %) ----------
    Solo h1 y h2: los h3 de las tarjetas de servicios tienen su propio efecto de pintura en el teléfono */
-html[data-skin^="resend"] :is(main, .stage) :is(h1, h2).display {
+html[data-skin^="resend"] :is(main, .stage) :is(h1, h2).display,
+html[data-skin^="resend"] main .need__num {
   background-image: var(--rs-title);
   -webkit-background-clip: text;
   background-clip: text;
