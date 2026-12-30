@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-pruebas/
+test-results/
+playwright-report/
 .astro/
 .env
 .DS_Store

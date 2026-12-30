@@ -17,9 +17,9 @@ const copy = t(lang);
 const year = new Date().getFullYear();
 ---
 
-<!-- En móvil sin borde arriba: quedaba pegado al botón de WhatsApp de «Let's work together» (Willder, 2026-10-29) -->
+{/* En móvil sin borde arriba: quedaba pegado al botón de WhatsApp de «Let's work together» (Willder, 2026-10-29) */}
 <footer class="border-t border-line max-md:border-t-0">
-  <!-- Escritorio y tableta -->
+  {/* Escritorio y tableta */}
   <div class="wrap grid gap-12 py-14 max-md:hidden md:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div class="flex flex-col gap-5">
       <Logo class="h-7 w-auto self-start" />
@@ -67,16 +67,16 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 pl-20 pr-16 text-sm text-muted max-md:hidden">
     <p>© {year} WillNet · {site.person}. {copy.footer.rights}</p>
-    <a href={r("privacy", lang)} class="underline underline-offset-4 hover:text-ink">{copy.footer.privacy}</a>
+    <a href={r("privacy", lang)} class="-my-3 py-3 underline underline-offset-4 hover:text-ink">{copy.footer.privacy}</a>
   </div>
 
-  <!-- Móvil: corto, como en la referencia -->
+  {/* Móvil: corto, como en la referencia */}
   <div class="wrap pt-7 pb-20 md:hidden">
-    <!-- Texto de presentación, que antes iba en Contacto bajo las redes (Willder, 2026-11-16) -->
+    {/* Texto de presentación, que antes iba en Contacto bajo las redes (Willder, 2026-11-16) */}
     <p class="mx-auto mb-6 max-w-[38ch] text-center text-sm text-muted">{copy.footer.tagline}</p>
     <nav aria-label={copy.footer.socials}>
       <h2 class="eyebrow mb-3 text-center">{copy.footer.socials}</h2>
-      <!-- Solo íconos, en una fila (Willder, 2026-11-08; antes eran nombres en texto) -->
+      {/* Solo íconos, en una fila (Willder, 2026-11-08; antes eran nombres en texto) */}
       <SocialIcons />
     </nav>
     <div class="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5">
@@ -89,7 +89,7 @@ const year = new Date().getFullYear();
         <p data-local-time>—</p>
       </div>
     </div>
-    <a href={r("privacy", lang)} class="mt-5 inline-block text-sm text-muted underline underline-offset-4">{copy.footer.privacy}</a>
+    <a href={r("privacy", lang)} class="mt-2 -mb-3 inline-block py-3 text-sm text-muted underline underline-offset-4">{copy.footer.privacy}</a>
   </div>
 </footer>
 

@@ -67,7 +67,7 @@ const person = {
 
   <section class="wrap grid gap-12 pb-[clamp(4rem,10vh,7rem)] lg:grid-cols-[0.9fr_1.1fr] lg:items-start" data-parallax-root>
     <div class="about-photo" data-speed="-0.08">
-      <!-- La inclinación 3D va en un elemento propio: el parallax ya mueve .about-photo con transform -->
+      {/* La inclinación 3D va en un elemento propio: el parallax ya mueve .about-photo con transform */}
       <div class="about-photo__tilt" data-tilt>
         <div class="about-photo__frame" data-pixel-reveal>
           {
@@ -164,8 +164,8 @@ const person = {
 
   <section class="border-y border-line py-6" aria-label={a.toolsTitle}>
     <p class="wrap eyebrow mb-4">// {a.toolsTitle}</p>
-    <!-- Logos de las herramientas (src/data/tools.ts): gris y con el color de la marca al pasar el mouse;
-         la franja nunca se detiene, ni con el mouse encima (pedido de Willder, 2026-11-18) -->
+    {/* Logos de las herramientas (src/data/tools.ts): gris y con el color de la marca al pasar el mouse;
+         la franja nunca se detiene, ni con el mouse encima (pedido de Willder, 2026-11-18) */}
     <div class="marquee tools-marquee" aria-hidden="true">
       {
         [0, 1].map(() => (

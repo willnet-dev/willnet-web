@@ -55,10 +55,10 @@ const calls = [
   />
 
 
-  <!-- Una sola cuadrícula con tres piezas: formulario, llamadas de Calendly y otras formas de contacto.
+  {/* Una sola cuadrícula con tres piezas: formulario, llamadas de Calendly y otras formas de contacto.
        El orden en el HTML es el del teléfono (formulario → Calendly → correo y teléfono), para que el teclado y el
        lector de pantalla sigan lo que se ve en la pantalla principal. Desde 768 px Calendly vuelve arriba
-       (md:order-first) y en escritorio ocupa las dos columnas, como antes (Willder, 2026-11-16). -->
+       (md:order-first) y en escritorio ocupa las dos columnas, como antes (Willder, 2026-11-16). */}
   <div class="wrap grid gap-12 pb-[clamp(4rem,10vh,8rem)] lg:grid-cols-[1.5fr_1fr]">
     <form
       class="qform"
@@ -129,7 +129,7 @@ const calls = [
         </div>
       </div>
 
-      <!-- Turnstile (antispam de Cloudflare): se dibuja aquí con JavaScript y agrega el campo cf-turnstile-response. -->
+      {/* Turnstile (antispam de Cloudflare): se dibuja aquí con JavaScript y agrega el campo cf-turnstile-response. */}
       <div class="qform__turnstile mt-8" data-turnstile></div>
 
       <div class="mt-6 flex flex-wrap items-center gap-5">
@@ -143,9 +143,9 @@ const calls = [
       <p class="qform__status" data-status role="status" aria-live="polite" data-success={f.success} data-error={f.error} data-verify={f.verifyPending}></p>
     </form>
 
-    <!-- Llamadas gratis en Calendly. Se abren en una ventana encima de la página: src/scripts/calendly.ts
+    {/* Llamadas gratis en Calendly. Se abren en una ventana encima de la página: src/scripts/calendly.ts
          Teléfono: debajo del formulario (pedido de Willder, 2026-11-16; antes iban arriba, 2026-11-14).
-         Tableta y escritorio: siguen arriba del formulario. -->
+         Tableta y escritorio: siguen arriba del formulario. */}
     <section class="md:order-first lg:col-span-2" aria-labelledby="book-title">
       <h2 id="book-title" class="eyebrow">// {b.title}</h2>
       <p class="mt-3 max-w-[60ch] text-muted">{b.intro}</p>
@@ -167,8 +167,8 @@ const calls = [
 
     <aside class="grid content-start gap-4">
       <h2 class="eyebrow">// {p.other}</h2>
-      <!-- Tarjetas con ícono y el mismo relleno que los botones al pasar el mouse (pedido de Willder, 2026-10-26).
-           Sin tarjeta de WhatsApp en ningún tamaño: basta el botón flotante de la esquina (Willder, 2026-11-16) -->
+      {/* Tarjetas con ícono y el mismo relleno que los botones al pasar el mouse (pedido de Willder, 2026-10-26).
+           Sin tarjeta de WhatsApp en ningún tamaño: basta el botón flotante de la esquina (Willder, 2026-11-16) */}
       <a href={`mailto:${site.email}`} class="contact-card" data-magnetic data-magnetic-strength="0.12">
         <span class="contact-card__icon"><Icon name="email" /></span>
         <span class="contact-card__text">
@@ -184,8 +184,8 @@ const calls = [
         </span>
       </a>
 
-      <!-- Redes: solo íconos, centrados (decisión de Willder, 2026-10-26). En el teléfono no van: se repetían con
-           las del pie, que ahora lleva también este texto (Willder, 2026-11-16) -->
+      {/* Redes: solo íconos, centrados (decisión de Willder, 2026-10-26). En el teléfono no van: se repetían con
+           las del pie, que ahora lleva también este texto (Willder, 2026-11-16) */}
       <div class="mt-4 grid gap-4 max-md:hidden">
         <h2 class="eyebrow text-center">// {p.social}</h2>
         <SocialIcons magnetic />
@@ -376,6 +376,22 @@ const calls = [
   }
   .field textarea {
     resize: vertical;
+  }
+  /* Los desplegables se dibujan aquí y no con el control del navegador: Safari ignora el alto, el borde redondeado
+     y el relleno de un <select> nativo (medía 26 px en vez de 48). La flecha va en los dos colores de texto */
+  .field select {
+    --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f0f0f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    appearance: none;
+    padding-right: 2.6rem;
+    background-image: var(--flecha);
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 16px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  :global([data-theme="light"]) .field select {
+    --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111113' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
   }
   .field input:hover,
   .field select:hover,

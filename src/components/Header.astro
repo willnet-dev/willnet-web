@@ -32,7 +32,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
 <header class="site-header" data-header>
   <div class="wrap flex h-[var(--header-h)] items-center justify-between gap-4">
-    <a href={r("home", lang)} class="relative z-[61] flex items-center" aria-label="WillNet — home">
+    <a href={r("home", lang)} class="relative z-[61] flex min-h-11 items-center" aria-label="WillNet — home">
       <Logo class="h-6 w-auto sm:h-7" />
     </a>
 
@@ -64,7 +64,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
         <span class="btn-label lang-btn__roll" aria-hidden="true">{langRoll.map((l) => <span>{l}</span>)}</span>
       </a>
       <button type="button" class="icon-btn icon-fill" data-theme-toggle data-label-dark={copy.nav.themeToDark} data-label-light={copy.nav.themeToLight} aria-label={copy.nav.themeToLight}>
-        <!-- Un solo icono que muestra el tema activo: sol (claro) o luna (oscuro). Cambia con una animación. -->
+        {/* Un solo icono que muestra el tema activo: sol (claro) o luna (oscuro). Cambia con una animación. */}
         <svg class="theme-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <mask id="theme-moon-cut">
             <rect width="24" height="24" fill="white"></rect>
@@ -95,8 +95,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       </nav>
       <div class="mt-10 flex flex-col gap-3">
         <a href={r("contact", lang)} class="btn btn-primary btn-lg w-full"><span class="btn-label">{copy.cta.quote}</span></a>
-        <!-- Llamada gratis en Calendly (pedido de Willder, 2026-11-18). Se abre en una ventana encima
-             (src/scripts/calendly.ts) y el menú se cierra al tocarlo (site.ts → initMenu) -->
+        {/* Llamada gratis en Calendly (pedido de Willder, 2026-11-18). Se abre en una ventana encima
+             (src/scripts/calendly.ts) y el menú se cierra al tocarlo (site.ts → initMenu) */}
         <a href={calendlyHref("intro", "menu")} class="btn w-full" target="_blank" rel="noopener" data-calendly><span class="btn-label">{copy.cta.bookCall}</span></a>
         <a href={whatsappHref(lang)} class="btn w-full" target="_blank" rel="noopener"><span class="btn-label">{copy.cta.whatsapp}</span></a>
         <div class="mt-6">

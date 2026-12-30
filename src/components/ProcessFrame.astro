@@ -26,13 +26,13 @@ const quote = getService("websites").price;
     <span class="pframe__live">LIVE</span>
   </div>
   <div class="pframe__body">
-    <!-- 1 · Conversación -->
+    {/* 1 · Conversación */}
     <div class="pframe__chat">
       <p class="bubble bubble--them">{es ? "Hola Will, necesito una web para mi negocio 👋" : "Hi Will, I need a website for my business 👋"}</p>
       <p class="bubble bubble--me">{es ? "¡Claro! Cuéntame qué vendes y a quién." : "Sure! Tell me what you sell and to whom."}</p>
       <p class="bubble bubble--them bubble--typing"><span></span><span></span><span></span></p>
     </div>
-    <!-- 2 y 3 · Wireframe que se convierte en diseño -->
+    {/* 2 y 3 · Wireframe que se convierte en diseño */}
     <div class="pframe__page">
       <div class="pf-nav"><span class="pf-logo"></span><span class="pf-links"><i></i><i></i><i></i></span></div>
       <div class="pf-hero">
@@ -46,7 +46,7 @@ const quote = getService("websites").price;
       </div>
       <div class="pf-cards"><span></span><span></span><span></span></div>
     </div>
-    <!-- 2 · Presupuesto: la propuesta entra sobre el boceto, línea por línea, y se sella -->
+    {/* 2 · Presupuesto: la propuesta entra sobre el boceto, línea por línea, y se sella */}
     <div class="pf-quote">
       <span class="pf-quote__stamp">{es ? "Aprobado" : "Approved"}</span>
       <p class="pf-quote__ref">{es ? "Propuesta" : "Proposal"} · #0142</p>
@@ -58,7 +58,7 @@ const quote = getService("websites").price;
         <li class="pf-quote__total"><span>Total</span><span data-quote-total={quote}>{formatPrice(quote)}</span></li>
       </ul>
     </div>
-    <!-- 3 · Revisión: comentarios del cliente sobre el diseño -->
+    {/* 3 · Revisión: comentarios del cliente sobre el diseño */}
     <span class="pf-pin pf-pin--a">{es ? "¿Logo más grande?" : "Bigger logo?"}</span>
     <span class="pf-pin pf-pin--b">✓ {es ? "¡Me encanta!" : "Love it!"}</span>
     <span class="pframe__badge">{es ? "30 días de soporte" : "30 days support"}</span>

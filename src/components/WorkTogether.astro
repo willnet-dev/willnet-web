@@ -29,13 +29,13 @@ const copy = t(lang);
       </a>
     </div>
 
-    <!-- En móvil se oculta el párrafo y los botones ocupan todo el ancho, como en la referencia -->
+    {/* En móvil se oculta el párrafo y los botones ocupan todo el ancho, como en la referencia */}
     <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
       <p class="max-w-[46ch] text-[length:var(--text-step-1)] text-muted max-md:hidden">{copy.cta.togetherText}</p>
       <div class="flex flex-wrap gap-3 max-md:flex-col md:justify-end">
         <a href={`mailto:${site.email}`} class="btn max-md:w-full max-md:!min-h-14"><span class="btn-label">{site.email}</span></a>
-        <!-- Llamada gratis de 30 min en Calendly en lugar de WhatsApp, que ya está siempre en el botón flotante
-             (pedido de Willder, 2026-11-14). Se abre en una ventana encima: src/scripts/calendly.ts -->
+        {/* Llamada gratis de 30 min en Calendly en lugar de WhatsApp, que ya está siempre en el botón flotante
+             (pedido de Willder, 2026-11-14). Se abre en una ventana encima: src/scripts/calendly.ts */}
         <a href={calendlyHref("intro", "together")} class="btn max-md:w-full max-md:!min-h-14" target="_blank" rel="noopener" data-calendly><span class="btn-label">{copy.cta.bookCall}</span></a>
       </div>
     </div>

@@ -50,6 +50,12 @@ npm run check
 
 Revisa los tipos de TypeScript y Astro.
 
+Probar todo antes de publicar (unos 2 minutos; no envía nada de verdad):
+```bash
+npm test
+```
+Compila la versión de producción en `dist-pruebas/` y la abre en Chrome y en el motor de Safari (iPhone 15): que cada página cargue, sin errores ni textos salidos, accesibilidad, enlaces, menú, tema, idioma, tamaño de lo que se toca y el formulario (simulado). Si algo falla, `npm run test:informe` abre el detalle y `npm run test:ui` deja ver cada paso. Las pruebas están en `tests/`.
+
 ## Tecnologías y por qué
 
 | Pieza | Para qué |

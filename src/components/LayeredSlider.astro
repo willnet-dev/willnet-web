@@ -38,7 +38,7 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
 
 <section class="ls" data-ls data-ls-autoplay="6" aria-roledescription="carousel" aria-label={s.label}>
   <div class="ls__stage" data-ls-stage>
-    <!-- Capa 1: fondos -->
+    {/* Capa 1: fondos */}
     <div class="ls__bgs" aria-hidden="true">
       {
         items.map((it, i) => (
@@ -51,7 +51,7 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
     </div>
     <div class="ls__shade" aria-hidden="true"></div>
 
-    <!-- Arriba: pausa, contador y barra del avance automático -->
+    {/* Arriba: pausa, contador y barra del avance automático */}
     <div class="ls__top">
       <button type="button" class="ls__btn ls__toggle" data-ls-toggle aria-label={s.pause} data-pause={s.pause} data-play={s.play} hidden>
         <svg class="ls__icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"></path></svg>
@@ -63,30 +63,30 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
       </div>
     </div>
 
-    <!-- Títulos, botón y ventana van en una columna: el teléfono se ve completo (Willder, 2026-11-16) -->
+    {/* Títulos, botón y ventana van en una columna: el teléfono se ve completo (Willder, 2026-11-16) */}
     <div class="ls__body">
-    <!-- Capa 2: títulos (cada uno es un enlace al caso; sin JavaScript se ven en lista) -->
+    {/* Capa 2: títulos (cada uno es un enlace al caso; sin JavaScript se ven en lista) */}
     <div class="ls__center">
-      <ol class="ls__track" data-ls-track>
+      <div class="ls__track" data-ls-track>
         {
           items.map((it, i) => (
-            <li class="ls__slide" data-ls-title role="group" aria-roledescription="slide" aria-label={`${i + 1} ${s.of} ${n}`}>
+            <div class="ls__slide" data-ls-title role="group" aria-roledescription="slide" aria-label={`${i + 1} ${s.of} ${n}`}>
               <a href={it.href} class="ls__title display" draggable="false">
                 {it.title}
               </a>
               <span class="ls__meta">
                 {it.type} · {it.year}
               </span>
-            </li>
+            </div>
           ))
         }
-      </ol>
+      </div>
       <a href={items[0]?.href} class="btn btn-primary ls__cta" data-ls-cta data-label={copy.common.viewCase} aria-label={`${copy.common.viewCase}: ${items[0]?.title}`} draggable="false">
         <span class="btn-label">{copy.common.viewCase} →</span>
       </a>
     </div>
 
-    <!-- Capa 3: la ventana con la otra captura -->
+    {/* Capa 3: la ventana con la otra captura */}
     <div class="ls__mask" data-ls-mask aria-hidden="true">
       {
         items.map((it) => (
@@ -108,7 +108,7 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
       </button>
     </div>
 
-    <!-- Aviso para lectores de pantalla, solo cuando la persona cambia de proyecto -->
+    {/* Aviso para lectores de pantalla, solo cuando la persona cambia de proyecto */}
     <p class="sr-only" aria-live="polite" data-ls-live></p>
   </div>
 </section>
@@ -473,9 +473,6 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
   .ls__track {
     position: relative;
     width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .ls__slide {
     position: absolute;
@@ -599,6 +596,9 @@ const fondo = (file: string) => workImg(file).replace(/\.webp$/, "-fondo.webp");
     }
     .ls__title {
       font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+      /* El área que se toca mide 44 px o más; el margen negativo deja el título donde estaba */
+      padding-block: 10px;
+      margin-block: -10px;
     }
     /* Ventana horizontal completa con la captura de escritorio (1200 × 675) */
     .ls__mask {

@@ -28,10 +28,10 @@ const homeFaq = faqFor(lang, true);
 ---
 
 <Base lang={lang} title={h.title} description={h.description} schema={[faqPage(homeFaq)]}>
-  <!-- Precarga de la foto del hero (la imagen del LCP): el navegador la pide al leer el <head>, antes que el resto,
+  {/* Precarga de la foto del hero (la imagen del LCP): el navegador la pide al leer el <head>, antes que el resto,
        en vez de esperar a encontrarla en el HTML. Mismos archivos, srcset y sizes que el <picture> de abajo (si
        cambian, cambiarlos aquí también, o se bajaría dos veces). Solo AVIF: los navegadores sin AVIF ignoran el
-       aviso por el type y siguen con el WebP del <picture>. Ronda 32 (2026-11-24) -->
+       aviso por el type y siguen con el WebP del <picture>. Ronda 32 (2026-11-24) */}
   <link
     slot="head"
     rel="preload"
@@ -41,9 +41,9 @@ const homeFaq = faqFor(lang, true);
     imagesizes="(min-width: 1100px) 565px, 420px"
     fetchpriority="high"
   />
-  <!-- HERO: la foto de Willder recortada (sin tarjeta) con el contorno lima de la W detrás (versión A, ronda 21).
+  {/* HERO: la foto de Willder recortada (sin tarjeta) con el contorno lima de la W detrás (versión A, ronda 21).
        Parallax por capas al bajar (site.ts → data-parallax-layers; referencia: osmo.supply, «Parallax Image Layers»):
-       el halo es el fondo y se queda más atrás, luego la W, el texto y por último la foto, que casi sigue al scroll -->
+       el halo es el fondo y se queda más atrás, luego la W, el texto y por último la foto, que casi sigue al scroll */}
   <section class="hero" data-hero data-parallax-layers>
     <div class="hero__visual">
       <span class="hero__halo" data-parallax-layer="1" aria-hidden="true"></span>
@@ -52,8 +52,8 @@ const homeFaq = faqFor(lang, true);
         <path d="M416 0 320 37 260 203 309 290Z"></path>
         <path d="M160 64 208 83 256 64 208 174Z"></path>
       </svg>
-      <!-- Recorte de la foto del estudio (1136 × 1408): se muestra a 700 px de alto como máximo para que
-           en pantallas retina se vea a su tamaño real, sin estirarse -->
+      {/* Recorte de la foto del estudio (1136 × 1408): se muestra a 700 px de alto como máximo para que
+           en pantallas retina se vea a su tamaño real, sin estirarse */}
       <picture class="hero__pic" data-parallax-layer="4">
         <source type="image/avif" srcset="/img/hero/willder-recorte-720.avif 720w, /img/hero/willder-recorte-1136.avif 1136w" sizes="(min-width: 1100px) 565px, 420px" />
         <source type="image/webp" srcset="/img/hero/willder-recorte-720.webp 720w, /img/hero/willder-recorte-1136.webp 1136w" sizes="(min-width: 1100px) 565px, 420px" />
@@ -76,13 +76,13 @@ const homeFaq = faqFor(lang, true);
           <a href={r("contact", lang)} class="btn btn-primary btn-lg" data-magnetic><span class="btn-label">{copy.cta.quote}</span></a>
         </div>
       </div>
-      <!-- Mouse animado (referencia: tamalsen.dev): el contorno se dibuja, un trazo lima da la vuelta,
+      {/* Mouse animado (referencia: tamalsen.dev): el contorno se dibuja, un trazo lima da la vuelta,
            cae dentro como flecha que rebota y todo se recoge. Ciclo de 5 s en CSS (global.css).
            Va dentro del texto (capa 3 del parallax) para bajar junto con el botón: fuera de la capa, al hacer
-           scroll en el celular el botón se le venía encima (Willder, 2026-11-18) -->
+           scroll en el celular el botón se le venía encima (Willder, 2026-11-18) */}
       <a href="#why-website" class="scroll-cue" aria-label={copy.common.scroll}>
         <svg class="mouse" viewBox="0 0 40 64" width="30" height="48" aria-hidden="true">
-          <!-- Degradado arcoíris del contorno del mouse (estilo Resend, skin-resend.css) -->
+          {/* Degradado arcoíris del contorno del mouse (estilo Resend, skin-resend.css) */}
           <defs>
             <linearGradient id="rs-mouse-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="64">
               <stop offset="0" stop-color="#02fcef"></stop>
@@ -103,7 +103,7 @@ const homeFaq = faqFor(lang, true);
 
   </section>
 
-  <!-- MARQUEE de servicios -->
+  {/* MARQUEE de servicios */}
   <div class="border-y border-line py-5" aria-hidden="true">
     <div class="marquee">
       {
@@ -121,10 +121,10 @@ const homeFaq = faqFor(lang, true);
     </div>
   </div>
 
-  <!-- POR QUÉ UNA WEB: dato con fuente y presentación (Willder, 2026-12-29) -->
+  {/* POR QUÉ UNA WEB: dato con fuente y presentación (Willder, 2026-12-29) */}
   <WhyWebsite lang={lang} />
 
-  <!-- SERVICIOS Y PRECIOS -->
+  {/* SERVICIOS Y PRECIOS */}
   <section id="services" class="wrap py-[clamp(5rem,12vh,9rem)]" aria-labelledby="services-title">
     <div class="rs-head mb-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
       <div>
@@ -137,15 +137,15 @@ const homeFaq = faqFor(lang, true);
     <PriceList lang={lang} />
   </section>
 
-  <!-- Trabajo, resultados, 3D y «por qué» van en una columna flexible para cambiar el orden solo en el celular.
+  {/* Trabajo, resultados, 3D y «por qué» van en una columna flexible para cambiar el orden solo en el celular.
        El HTML sigue el orden del celular (trabajo primero) para que el teclado y los lectores de pantalla vayan
-       en el mismo orden que se ve en la pantalla principal (teléfono primero) -->
+       en el mismo orden que se ve en la pantalla principal (teléfono primero) */}
   <div class="flex flex-col">
-    <!-- TRABAJO DESTACADO: fila arrastrable sin fin (WorkCarousel.astro, la de «All work»; idea de la demo
+    {/* TRABAJO DESTACADO: fila arrastrable sin fin (WorkCarousel.astro, la de «All work»; idea de la demo
          «Draggable Infinite Slider» de Osmo) con los 5 casos del slider de Work, en teléfono y escritorio
          (Willder, 2026-11-18; antes eran tarjetas en 2 columnas con parallax). El título va en el ancho de la
          página y la fila de borde a borde. En el celular va justo debajo de «What I do» (Willder,
-         2026-11-16); desde 768 px vuelve debajo de «Why WillNet» con md:order-last -->
+         2026-11-16); desde 768 px vuelve debajo de «Why WillNet» con md:order-last */}
     <section class="py-[clamp(4rem,10vh,8rem)] md:order-last" aria-labelledby="work-title">
       <div class="wrap rs-head mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
@@ -158,13 +158,13 @@ const homeFaq = faqFor(lang, true);
       <WorkCarousel lang={lang} projects={cases} />
     </section>
 
-    <!-- RESULTADOS MEDIDOS (cifras reales de los casos) -->
+    {/* RESULTADOS MEDIDOS (cifras reales de los casos) */}
     <ResultsStrip lang={lang} />
 
-    <!-- 3D Y MOVIMIENTO: la W 3D, efectos visuales e interacción con el scroll (ronda 21; debajo de «Measured results» por pedido de Willder) -->
+    {/* 3D Y MOVIMIENTO: la W 3D, efectos visuales e interacción con el scroll (ronda 21; debajo de «Measured results» por pedido de Willder) */}
     <MotionLab lang={lang} />
 
-    <!-- POR QUÉ WILLNET -->
+    {/* POR QUÉ WILLNET */}
     <section class="wrap py-[clamp(4rem,10vh,8rem)]" aria-labelledby="why-title">
       <div class="rs-head">
         <RsTile icon="spark" />
@@ -185,10 +185,10 @@ const homeFaq = faqFor(lang, true);
     </section>
   </div>
 
-  <!-- PROCESO: la línea de tiempo que estaba en Servicios (ronda 21; el proceso B pasó a Servicios) -->
+  {/* PROCESO: la línea de tiempo que estaba en Servicios (ronda 21; el proceso B pasó a Servicios) */}
   <ProcessTimeline lang={lang} eyebrow={h.processEyebrow} title={h.processTitle} />
 
-  <!-- PREGUNTAS -->
+  {/* PREGUNTAS */}
   <section class="wrap grid gap-10 py-[clamp(4rem,10vh,8rem)] lg:grid-cols-[1fr_1.6fr]" aria-labelledby="faq-title">
     <div class="rs-head">
       <RsTile icon="chat" />

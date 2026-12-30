@@ -38,12 +38,12 @@ const schema = [
       { name: copy.nav.services, href: r("services", lang) },
     ]}
   />
-  <!-- Solo se muestra una de las dos según el ancho (la otra queda con display: none) -->
+  {/* Solo se muestra una de las dos según el ancho (la otra queda con display: none) */}
   <section class="wrap pb-[clamp(4rem,10vh,8rem)]" aria-label={copy.nav.services}>
     <div class="svc-desktop"><ServiceBento lang={lang} /></div>
     <div class="svc-mobile"><ServiceStack lang={lang} /></div>
   </section>
-  <!-- Proceso B (el wireframe que se construye con el scroll), que estaba en el inicio (ronda 21) -->
+  {/* Proceso B (el wireframe que se construye con el scroll), que estaba en el inicio (ronda 21) */}
   <Process lang={lang} eyebrow={copy.home.processEyebrow} title={copy.home.processTitle} />
   <section class="wrap pb-[clamp(4rem,10vh,8rem)]">
     <div class="grid gap-6 rounded-3xl border border-line bg-surface shadow-card p-[clamp(1.5rem,4vw,3.5rem)] md:grid-cols-[1.4fr_auto] md:items-center" data-reveal>

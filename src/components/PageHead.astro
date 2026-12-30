@@ -18,7 +18,7 @@ const { eyebrow, title, intro, crumbs = [] } = Astro.props;
             <li class="flex items-center gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               {i < crumbs.length - 1 ? (
-                <a href={c.href} class="underline-offset-4 hover:text-ink hover:underline">
+                <a href={c.href} class="tap underline-offset-4 hover:text-ink hover:underline">
                   {c.name}
                 </a>
               ) : (

@@ -117,6 +117,19 @@
     overflow-x: clip;
   }
 
+  /* Enlace de texto suelto que en el teléfono se toca con el dedo: el área mide 44 × 44 px como mínimo y los
+     márgenes negativos devuelven ese espacio, así que nada se mueve de su sitio (2026-12-30) */
+  @media (max-width: 767px) {
+    .tap {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.4rem;
+      margin-block: calc((1lh - 44px) / 2);
+      margin-inline: -0.4rem;
+    }
+  }
+
   ::selection {
     background: var(--accent);
     color: var(--accent-ink);
