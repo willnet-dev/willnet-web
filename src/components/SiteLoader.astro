@@ -15,7 +15,9 @@
 // bajan si la pantalla de carga sale: antes se bajaban en todas las visitas (~53 KB) y competían con la foto del hero
 // aunque no saliera (al volver, al recargar, con «reducir movimiento»). Con loading="lazy" llegaban tarde (hasta
 // 4,4 s en 4G lenta) y la ventana se habría abierto sin ellas; por eso el <template> (ronda 32, 2026-11-24).
-const extras = ["acl", "imola", "pavlove"];
+// Los cinco proyectos web destacados de Work, en el orden en que se ven: alternan oscuro y claro para que se note
+// cada cambio. Macias y AGO se agregaron el 2026-12-30.
+const extras = ["acl", "macias", "ago", "imola", "pavlove"];
 ---
 
 <div class="site-loader" data-site-loader aria-hidden="true">
@@ -32,7 +34,7 @@ const extras = ["acl", "imola", "pavlove"];
           {/* Dentro de un <template>: el navegador no baja las miniaturas hasta que el script de abajo las saca de ahí,
               y eso solo pasa si la pantalla de carga va a salir */}
           <template data-sl-extras>
-            {[...extras].reverse().map((slug) => <img class="sl__extra" data-sl-extra src={`/img/loader/${slug}.webp`} width="640" height="480" alt="" decoding="async" />)}
+            {[...extras].reverse().map((slug) => <img class="sl__extra" data-sl-extra src={`/img/loader/${slug}.webp`} width="480" height="384" alt="" decoding="async" />)}
           </template>
         </span>
       </span>

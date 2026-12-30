@@ -393,8 +393,9 @@ function initLoader() {
     .to(start, { x: "-0.05em", duration: 1 }, "<")
     .to(finishHalf, { x: "0.05em", duration: 1 }, "<")
     .to(row, { x: () => (finishHalf.offsetWidth - start.offsetWidth) / 2, duration: 1 }, "<");
-  // 3. Las capturas se quitan de una en una. Debajo de la última ya está la web real, en miniatura
-  tl.to(extras, { opacity: 0, duration: 0.05, stagger: 0.35, ease: "none" }, "-=0.1");
+  // 3. Las capturas se quitan de una en una. Debajo de la última ya está la web real, en miniatura.
+  //    0,26 s cada una (eran 0,35 con tres capturas): con cinco, la entrada solo se alarga unos 0,3 s
+  tl.to(extras, { opacity: 0, duration: 0.05, stagger: 0.26, ease: "none" }, "-=0.1");
   tl.add(showMini, tl.duration() - 0.05);
   // 4. Pausa corta con la web pequeña y la ventana crece desde el centro hasta llenar la pantalla, empujando las letras
   tl.add(finish, "+=0.6")
